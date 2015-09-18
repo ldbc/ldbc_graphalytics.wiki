@@ -12,7 +12,7 @@ The following guidelines should be followed when contributing to Graphalytics pr
 Save the following XML document as `<IntelliJ directory>/config/codestyles/Graphalytics.xml` and restart Intellij to add the `Graphalytics` codestyle profile.
 
 ```xml
-<code_scheme name="Graphalytics-TMP">
+<code_scheme name="Graphalytics">
   <option name="OTHER_INDENT_OPTIONS">
     <value>
       <option name="INDENT_SIZE" value="4" />
