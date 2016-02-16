@@ -151,3 +151,19 @@ public class MyPlatformPlatform extends AbstractPlatform {
 }
 ```
 
+# Step 3: Add glue files to allow the platform implementation to be found
+
+The Graphalytics core includes a main function that reads the benchmark configuration, orchestrates the benchmarking process, and processes the results. To find the platform-specific integration code, Graphalytics needs two additional files. First, a `prepare-benchmark.sh` script in the root of the project. This script should export the `platform` environment variable with the name of the platform. In addition, it may set `platform_classpath` to include additional files on the classpath when executing Graphalytics, or `java_opts` to pass arguments to the JVM in which Graphalytics runs. An example for `myplatform` is included below:
+
+```ini
+#!/usr/bin/sh
+
+export platform=myplatform
+```
+
+Graphalytics uses the `platform` variable to find the name of the class implementing the Platform interface. A second file is created for this; it should saved as `src/main/resources/myplatform.platform` (where `myplatform` must be identical to the value of the `platform` environment variable), and it should contain exactly one name with the fully-qualified name of the class implementing the Platform interface. For example:
+
+```
+nl.tudelft.graphalytics.myplatform.MyPlatformPlatform
+```
+
