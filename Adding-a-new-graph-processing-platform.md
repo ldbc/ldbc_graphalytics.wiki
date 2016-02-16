@@ -4,9 +4,11 @@ This page contains instructions for developers adding support for a new graph pr
 
 The code for each platform is organized as a Maven project. Each project should include a script to set up the environment for running the benchmark, and may include configuration files. The platform integration code should be written in Java, but may use external scripts or programs to execute algorithms on the platform. The remainder of this page describes the process of adding a platform to Graphalytics step-by-step. The example platform used in this guide is called `myplatform` and the project is located in a directory called `graphalytics-platforms-myplatform`. When following this guide you should replace all occurrences of `myplatform` with the name of your platform.
 
-## Step 1: Setting up the Maven project
+# Step 1: Setting up the Maven project
 
-The first step is to create a Maven project for your platform integration code. The Maven POM file should include at least dependencies on the `graphalytics-core` and `graphalytics-core:resources`. For example, the `pom.xml` file for `myplatform`:
+The first step is to create a Maven project for your platform integration code. The Maven POM file should include at least dependencies on the `graphalytics-core` and `graphalytics-core:resources`. In addition, the `artifactId` should be `graphalytics-platforms-myplatform` (replacing `myplatform` with your platform name). The `groupId` is free to choose by the authors/maintainers of the platform integration code. The directory structure should follow the Maven standard: `src/main/java` and `src/main/resources` for Java code and resources, respectively.
+
+For example, the `pom.xml` file for `myplatform`:
 
 ```xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -103,3 +105,49 @@ The first step is to create a Maven project for your platform integration code. 
 	</build>
 </project>
 ```
+
+# Step 2: Create platform implementation
+
+The integration with Graphalytics will be done in a single class implementing the `nl.tudelft.graphalytics.Platform` interface. To do so, we create a `MyPlatformPlatform` class (note: this is in line with the naming convention used by other platforms, such as `GiraphPlatform`). The `uploadGraph`, `executeAlgorithmOnGraph` and `deleteGraph` functions are specific to each platform, and can be implemented later according to the comments in the example code below, and the Javadoc of the Platform interface.
+
+The `MyPlatformPlatform` class is included below.
+
+```java
+public class MyPlatformPlatform extends AbstractPlatform {
+
+	@Override
+	public void uploadGraph(Graph graph) throws Exception {
+		// This method can be used to pre-process the input graph. This can include uploading to a distributed
+		// filesystem or database, converting the graph to a different file format, etc.
+		// Graphalytics ensures that at any given time no more than one graph is uploaded. Before uploading the next
+		// graph, any previously uploaded graph is deleted using the deleteGraph method. Algorithms are executed only
+		// on a graph that has been uploaded but not deleted.
+	}
+
+	@Override
+	public PlatformBenchmarkResult executeAlgorithmOnGraph(Benchmark benchmark) throws PlatformExecutionException {
+		// This method is called once for every combination of algorithm and graph (encapsulated in a Benchmark object)
+		// that should be executed for the Graphalytics benchmark suite.
+
+		// If an algorithm is not supported, or a failure occurs during execution of an algorithm,
+		// a PlatformExecutionException should be thrown.
+		throw new PlatformExecutionException("Executing algorithm " + benchmark.getAlgorithm() + " is not yet supported");
+
+		// The PlatformBenchmarkResult class will be extended in the future to allow platforms to self-report
+		// additional information on e.g. runtime breakdown, settings used by the platform
+		return new PlatformBenchmarkResult(NestedConfiguration.empty());
+	}
+
+	@Override
+	public void deleteGraph(String graphName) {
+		// This method is called when a graph is no longer needed.
+	}
+
+	@Override
+	public String getName() {
+		return "myplatform";
+	}
+
+}
+```
+
