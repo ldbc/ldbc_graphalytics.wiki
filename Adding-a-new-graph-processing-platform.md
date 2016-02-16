@@ -101,6 +101,30 @@ For example, the `pom.xml` file for `myplatform`:
 					</execution>
 				</executions>
 			</plugin>
+
+			<!-- Plugin for creating distribution archives -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-assembly-plugin</artifactId>
+				<version>2.5.3</version>
+				<executions>
+					<execution>
+						<id>bin</id>
+						<phase>package</phase>
+						<goals>
+							<goal>single</goal>
+						</goals>
+						<configuration>
+							<descriptors>
+								<descriptor>src/main/assembly/bin.xml</descriptor>
+							</descriptors>
+							<finalName>graphalytics-${graphalytics.version}-myplatform-${project.version}</finalName>
+							<tarLongFileMode>posix</tarLongFileMode>
+							<outputDirectory>${project.basedir}</outputDirectory>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
 		</plugins>
 	</build>
 </project>
@@ -135,7 +159,7 @@ public class MyPlatformPlatform extends AbstractPlatform {
 
 		// The PlatformBenchmarkResult class will be extended in the future to allow platforms to self-report
 		// additional information on e.g. runtime breakdown, settings used by the platform
-		return new PlatformBenchmarkResult(NestedConfiguration.empty());
+		//return new PlatformBenchmarkResult(NestedConfiguration.empty());
 	}
 
 	@Override
@@ -206,11 +230,11 @@ The final step to complete the skeleton for a platform integration is to add a m
 
 	<files>
 		<!-- Copy the project README to the distribution with a different name to avoid conflicts -->
-		<file>
+		<!--<file>
 			<source>${project.basedir}/README.md</source>
 			<outputDirectory>.</outputDirectory>
 			<destName>README-graphalytics-myplatform.md</destName>
-		</file>
+		</file>-->
 	</files>
 
 	<dependencySets>
