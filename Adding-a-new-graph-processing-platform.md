@@ -167,3 +167,73 @@ Graphalytics uses the `platform` variable to find the name of the class implemen
 nl.tudelft.graphalytics.myplatform.MyPlatformPlatform
 ```
 
+# Step 4: Create distribution using maven-assembly-plugin
+
+The final step to complete the skeleton for a platform integration is to add a maven-assembly descriptor for building a distribution of the benchmark. The majority of this descriptor is identical for all platforms, but minor changes may be needed to include, e.g., platform-specific configuration files. The descriptor for `myplatform`, saved as `src/main/assembly/bin.xml`, is included below:
+
+```xml
+<assembly xmlns="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/plugins/maven-assembly-plugin/assembly/1.1.2 http://maven.apache.org/xsd/assembly-1.1.2.xsd">
+	<id>bin</id>
+	<formats>
+		<!-- The distribution is packaged in a .tar.gz file -->
+		<format>tar.gz</format>
+	</formats>
+
+	<fileSets>
+		<!-- Copy the prepare-benchmark script and any configuration files to the distribution -->
+		<fileSet>
+			<directory>${project.basedir}</directory>
+			<outputDirectory>.</outputDirectory>
+			<includes>
+				<include>prepare-benchmark.sh</include>
+				<!-- Configuration files should be stored in config-template/ and can be included in the distribution by uncommenting the following line -->
+				<!--<include>config-template/**</include>-->
+			</includes>
+		</fileSet>
+		<!-- Copy the fat JAR produced by maven-shade-plugin to lib/ in the distribution -->
+		<fileSet>
+			<directory>${project.build.directory}</directory>
+			<outputDirectory>lib</outputDirectory>
+			<includes>
+				<include>*.jar</include>
+			</includes>
+			<excludes>
+				<!-- Exclude backup artifacts produced by maven-shade-plugin -->
+				<exclude>original*</exclude>
+			</excludes>
+		</fileSet>
+	</fileSets>
+
+	<files>
+		<!-- Copy the project README to the distribution with a different name to avoid conflicts -->
+		<file>
+			<source>${project.basedir}/README.md</source>
+			<outputDirectory>.</outputDirectory>
+			<destName>README-graphalytics-myplatform.md</destName>
+		</file>
+	</files>
+
+	<dependencySets>
+		<!-- Extract the scripts and other resources required by the core into the root of the distribution -->
+		<dependencySet>
+			<outputDirectory>.</outputDirectory>
+			<!-- Matches the graphalytics-core:resources dependency and any future dependencies containing resources -->
+			<includes>
+				<include>*:resources</include>
+			</includes>
+			<!-- Unpack the .tar.gz artifacts attached to the *:resources dependencies to make scripts, etc. available in the root -->
+			<unpack>true</unpack>
+			<unpackOptions>
+				<excludes>
+					<!-- Ignore metadata files produced by Java when extracting the dependencies -->
+					<exclude>META-INF/**</exclude>
+				</excludes>
+			</unpackOptions>
+		</dependencySet>
+	</dependencySets>
+</assembly>
+```
+
+# Step 5: Test run
+
+You should now be able to follow the instructions in the [Graphalytics README](https://github.com/tudelft-atlarge/graphalytics) for existing platform integrations to build and run your own. If you configure Graphalytics correctly and add a graph, you should be able to run the benchmark and see failures for all algorithms. From here you can add implementations of the different algorithms included in Graphalytics. To aid in testing your implementations we provide the `graphalytics-validation` library with small sample graphs and code to verify that the output of your implementation matches the expected output. For a complete example of implementing and validating the Graphalytics benchmark, see the Graphalytics reference implementation at [https://github.com/tudelft-atlarge/graphalytics-platforms-reference](https://github.com/tudelft-atlarge/graphalytics-platforms-reference).
