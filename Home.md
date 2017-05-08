@@ -1,6 +1,9 @@
-Welcome to the Graphalytics wiki!
+## Basic Tutorials
+ * [[Running Benchmark|Manual:-Running-Benchmark]]
+ * [[Implementing Driver|Manual:-Implementing-Driver]]
+ * [[Submitting Results|Manual:-Submitting-Result]]
 
-# Contents
-
-* [[Adding a new graph processing platform|Adding-a-new-graph-processing-platform]]
-* [[Graphalytics code style|Graphalytics-code-style]]
+## Documentation
+ * [[Benchmark Contest|Documentation:-Benchmark-Contest]]
+ * [[Benchmark Process|Documentation:-Benchmark-Process]]
+ * [[Output Validation|Documentation:-Output-Validation]]
