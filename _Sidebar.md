@@ -4,7 +4,7 @@
  * [[Submitting Results|Manual:-Submitting-Result]]
 
 **Documentation**
- * [[Build Management|Documentation:-Build Management]]
+ * [[Software Build|Documentation:-Software-Build]]
  * [[Benchmark Contest|Documentation:-Benchmark-Contest]]
  * [[Benchmark Process|Documentation:-Benchmark-Process]]
  * [[Output Validation|Documentation:-Output-Validation]]
