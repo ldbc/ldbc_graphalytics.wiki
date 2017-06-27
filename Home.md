@@ -4,9 +4,5 @@
  * [[Submitting Results|Manual:-Submitting-Result]]
 
 ## Documentation
- * [[Benchmark Contest|Documentation:-Benchmark-Contest]]
- * [[Benchmark Process|Documentation:-Benchmark-Process]]
- * [[Output Validation|Documentation:-Output-Validation]]
-
-## Miscellaneous
+ * [[Software Build|Documentation:-Software-Build]]
  * [[Code Style|Graphalytics-Code-Style]]
