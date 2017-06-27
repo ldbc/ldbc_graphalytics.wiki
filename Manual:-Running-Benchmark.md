@@ -13,13 +13,11 @@ Note that Step 1, 3, and 4 are platform-specific: follow also the detailed instr
 ## 1. Obtaining the platform driver of a specific platform (platform-specific)
 There are three possible ways to obtain a platform driver: 
 
- 1. **Download the (prebuild) Graphalytics platform driver**: Graphalytics maintains a list of (prebuilt) platform drivers distribution that are publicly available, which can be downloaded from our website.
-  - (TODO: upload stable releases.)
-  - (TODO: provide a url pointing to the repository page.)
+ 1. **Download the (prebuild) Graphalytics platform driver**: Graphalytics maintains a list of (prebuilt) [platform drivers](http://graphalytics.site/dist/stable/) distribution that are publicly available, which can be downloaded from our website.
 
- 2. **Build the platform drivers from the source code**: Find in our website the corresponding Github repositories to build from the source code. See also [[Build Management|Documentation:-Build Management]] for more details.
+ 2. **Build the platform drivers from the source code**: Find in our website the corresponding Github repositories to build from the source code. See also [[Software Build|Documentation:-Software Build]] for more details.
 
- 3. **Develop a platform driver for a new platform**: Graphalytics can be easily extended by developing platform drivers for platforms that are not yet supported. See [[Implementing Driver|Tutorial:-Implementing Driver]] for more details.
+ 3. **Develop a platform driver for a new platform**: Graphalytics can be easily extended by developing platform drivers for platforms that are not yet supported. See [[Implementing Driver|Manual: Implementing Driver]] for more details.
 
 ## 2. Download the benchmark resources.
 To execute the benchmark, necessary benchmark resources must be available in the cluster environment:
@@ -33,41 +31,38 @@ Download from our website the required benchmark resources into your cluster env
 Large-scale graph-processing platforms are usually complex distributed or parallel systems, which might require various platform-specific dependencies. Follow the detailed instructions in the README file of each platform to configure the cluster environment properly.
 
 ## 4. Adjust the benchmark configurations (platform-specific).
-The Graphalytics distribution includes a `config-template` directory containing (template) configuration files for the Graphalytics core and the platform extension. Before editing any configuration files, it is recommended to create a copy of the `config-template` directory and name it `config`.
-
+The Graphalytics distribution includes a `config-template` directory containing (template) configuration files. Before editing any configuration files, it is recommended to create a copy of the `config-template` directory and name it `config`.
 
 ### Benchmark configuration
-You can specify in the Graphalytics configuration a subset of graphs and algorithms to run. By default, all algorithms are run on all the available graphs. This can be changed by creating a "run" properties file in `config/runs/`. See `config/runs/example.properties` for an example. A particular run can be selected by editing `config/benchmark.properties` and including a different file from the `runs` subdirectory.
+Select one of the three types of benchmark (`test`, `standard`, `custom`) by editing `config/benchmark.properties`. More fine-grained configuration of each benchmark type can be adjusted at the corresponding benchmark properties file (`config/benchmarks/*.properties`).
 
 ### Data configuration
-Large-scale graph dataset can take enormous data storage. Place the downloaded dataset in the proper storage device.
+Large-scale graph dataset can take enormous data storage. Place the downloaded dataset in the proper storage device. Set in `config/benchmark.properties` the data directories.
 
 ```
-graphs.root-directory = /local/graphs/
-(TODO): graphs.input-directory: input graphs datasets (dataset.v and dataset.e).
-(TODO): graphs.cache-directory: formatted graph datasets (with only essential edge properties).
-(TODO): graphs.intermediate-directory: converted graph datasets (with platform-specific format).
-(TODO): graphs.output-directory = output graph datasets (results of executing algorithms).
-(TODO): graphs.validation-directory = validation graph datasets (reference outputs).
+graphs.root-directory: input graphs datasets (dataset.v and dataset.e).
+graphs.cache-directory: formatted graph datasets (with only essential edge properties).
+graphs.validation-directory = validation graph datasets (reference outputs).
+graphs.output-directory = output graph datasets (results of executing algorithms).
 ```
 
-See [[Benchmark Process|Documentation:Benchmark-Process]] for detailed description of the graph data lifecycle in Graphalytics.
+Find more details regarding the data flow during the benchmark execution in Chapter 3 Benchmark Process of the [technical specification](https://github.com/ldbc/ldbc_graphalytics_docs).
 
 ### System configuration
 The performance of the system-under-test (platform + environment) can be greatly impacted by proper tuning and optimization. Follow the detailed instructions in the README file of each platform driver to fine-tune the system configuration.
 
 ## 5. Test the benchmark execution.
-Executing the benchmark can be a very time-consuming process. To verify that Step 2 (verify the necessary prerequisites) and Step 3 (adjust the benchmark configurations) are properly done, the benchmark suite provides an optional `test` benchmark which executes 6 core algorithms on 2 very small graph datasets, example-directed and example-undirected. Configuration errors are more likely to be caught before the actual benchmark starts.
+Executing the benchmark can be a very time-consuming process. To verify that Step 2 (verify the necessary prerequisites) and Step 3 (adjust the benchmark configurations) are properly done, the benchmark suite provides an optional `test` benchmark which executes 6 core algorithms on 2 tiny graph datasets, `example-directed` and `example-undirected`. Configuration errors are more likely to be caught before the actual benchmark starts.
 
 
 ## 6. Execute the benchmark
-Run `sh/benchmark.sh` to execute the benchmark. The benchmark suite:
+After completing the benchmark configuration, `compile` and `run` the benchmark:
 
- 1. summarizes the targeted benchmark execution.
- 2. submits a list of benchmark jobs to the platform.  
- 3. generates the benchmark report.
+ 1. If applicable, run `bin/sh/compile-benchmark.sh` to compile the source code. This is usually required by C++ platforms, and can be omitted by Java platforms.
 
-See [[Benchmark Lifecyle|Documentation:Benchmark-Lifecyle]] for detailed description of the benchmark lifecycle.
+ 2. Run `bin/sh/run-benchmark.sh` to execute the benchmark. The benchmark suite summarizes the targeted benchmark execution, submits a list of benchmark jobs to the platform, and generates the benchmark report.
+
+Find more details regarding the benchmark process in Chapter 3 Benchmark Process of the [technical specification](https://github.com/ldbc/ldbc_graphalytics_docs).
 
 ## 7. Examine the benchmark report
 After the benchmark is completed (successfully), the report for each benchmark can be found in the `report` directory. Each report contains the following elements:
