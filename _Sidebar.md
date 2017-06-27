@@ -5,6 +5,3 @@
 
 **Documentation**
  * [[Software Build|Documentation:-Software-Build]]
- * [[Benchmark Contest|Documentation:-Benchmark-Contest]]
- * [[Benchmark Process|Documentation:-Benchmark-Process]]
- * [[Output Validation|Documentation:-Output-Validation]]
