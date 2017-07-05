@@ -19,7 +19,7 @@ mvn archetype:generate -B \
  -DarchetypeVersion=0.9.0-SNAPSHOT \
  -DgroupId=science.atlarge.graphalytics \
  -Dpackage=science.atlarge \
- -DartifactId=graphalytics-platforms-xgraph -Dversion=0.1-SNAPSHOT \
+ -DartifactId="graphalytics-platforms-${platform_acronym}" -Dversion=0.1-SNAPSHOT \
  -Dplatform-name="${platform_name}" \
  -Dplatform-acronym="${platform_acronym}" \
  -Dplatform-version="${platform_version}" \
