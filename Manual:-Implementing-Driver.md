@@ -5,10 +5,12 @@ The Graphalytics benchmark suite can be extended by developing a platform driver
 Download `ldbc_graphalytics` from our core [github repository](https://github.com/ldbc/ldbc_graphalytics) and install into your local environment with maven command `mvn clean install`. After this action, `graphalytics-platforms-default-archetype` becomes available for use.
 
 Imagine a new graph processing platform becomes available: a platform named "XGraph 1.0" developed by "John Smith". The following key variables can be defined for our template: 
- - ${platform_name}="Xgraph": a letter sequence with first letter capitalized and other letters in lower case.
- - ${platform_acronym}="xgraph": a letter sequence in lower case.
- - ${platform_version}="1.0": the version number.
- - ${developer_name}="John Smith": full name of the platform driver developer.
+```
+platform_name="Xgraph" #a letter sequence with first letter capitalized and other letters in lower case.
+platform_acronym="xgraph" #a letter sequence in lower case.
+platform_version="1.0" #the version number.
+developer_name="John Smith" #full name of the platform driver developer.
+```
 
 To use `graphalytics-platforms-default-archetype` to prototype a platform-specific driver, run the following command:
 
@@ -16,7 +18,7 @@ To use `graphalytics-platforms-default-archetype` to prototype a platform-specif
 mvn archetype:generate -B \
  -DarchetypeGroupId=science.atlarge.graphalytics \
  -DarchetypeArtifactId=graphalytics-platforms-default-archetype \
- -DarchetypeVersion=0.9.0-SNAPSHOT \
+ -DarchetypeVersion=0.9.0 \
  -DgroupId=science.atlarge.graphalytics \
  -Dpackage=science.atlarge \
  -DartifactId="graphalytics-platforms-${platform_acronym}" -Dversion=0.1-SNAPSHOT \
