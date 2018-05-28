@@ -2,7 +2,7 @@ The Graphalytics benchmark suite can be extended by developing a platform driver
 
 ## Prototyping the platform driver
 
-Download `ldbc_graphalytics` from our core [github repository](https://github.com/ldbc/ldbc_graphalytics) and install into your local environment with maven command `mvn clean install`. After this action, `graphalytics-platforms-default-archetype` becomes available for use.
+Download `ldbc_graphalytics` from our core [github repository](https://github.com/ldbc/ldbc_graphalytics) and install it into your local environment with Maven command `mvn clean install`. After this action, `graphalytics-platforms-default-archetype` becomes available for use.
 
 Imagine a new graph processing platform becomes available: a platform named "XGraph 1.0" developed by "John Smith". The following key variables can be defined for our template: 
 ```
@@ -18,7 +18,7 @@ To use `graphalytics-platforms-default-archetype` to prototype a platform-specif
 mvn archetype:generate -B \
  -DarchetypeGroupId=science.atlarge.graphalytics \
  -DarchetypeArtifactId=graphalytics-platforms-default-archetype \
- -DarchetypeVersion=0.9.0 \
+ -DarchetypeVersion=1.0.0 \
  -DgroupId=science.atlarge.graphalytics \
  -Dpackage=science.atlarge \
  -DartifactId="graphalytics-platforms-${platform_acronym}" -Dversion=0.1-SNAPSHOT \
@@ -85,28 +85,30 @@ As a result, a directory named `graphalytics-platforms-xgraph` will be generated
 ## Implementing the platform driver
 Now that there is a working prototype for the platform driver, adapt the driver with the platform-specific implementation. Presumably, all platforms can be interacted with command-line API. The platform driver prototype provide extensive supports for command-line platform API, which will be discussed in more details. However, keep in mind that for Java-compatible platforms (Java, Scala), it may be even easier to directly call the platform API from Java code.
 
-The most important implementation regarding the benchmark execution can be found in `${platform-name}Platform`, which implements 8 key platform APIs: `verify-setup`, `load-graph`, `prepare`, `setup`, `run`, `finalize`, `terminate`, and `delete-graph` (See more details in Section 3.3 Benchmark execution of the [technical specification](https://github.com/ldbc/ldbc_graphalytics_docs).)
+The most important implementation regarding the benchmark execution can be found in `${platform-name}Platform`, which implements 8 key platform APIs: `verify-setup`, `load-graph`, `prepare`, `setup`, `run`, `finalize`, `terminate`, and `delete-graph` (see more details in Section 3.3 Benchmark execution of the [technical specification](https://github.com/ldbc/ldbc_graphalytics_docs)).
 
 ### Graph Loading and Unloading
-Typically, a graph processing platform pre-processes graph data into some optimized platform-specific data format, and runs multiple algorithms on the pre-processed graph data (See more details in Section 2.5 Formal Definition: Job of the [technical specification](https://github.com/ldbc/ldbc_graphalytics_docs)). 
+Typically, a graph processing platform pre-processes graph data into some optimized platform-specific data format, and runs multiple algorithms on the pre-processed graph data (see more details in Section 2.5 Formal Definition: Job of the [technical specification](https://github.com/ldbc/ldbc_graphalytics_docs)). 
 
 The `loadGraph` and `deleteGraph` functions of `${platform-name}Platform` are responsible the graph loading and unloading operations. These operations are implemented in `${platform-name}Loader`, which provide information regarding the graph dataset such as `graph-name`, `input-path`, `output-path`, `directed` and `weighted` for corresponding command-line scripts `bin/sh/load-graph.sh` and `bin/sh/unload-graph.sh`.
 
-Java-compatible platform APIs can be called by adapting `${platform-name}Loader` directly. Command-line platform APIs can be called by adapting `bin/sh/load-graph.sh` and `bin/sh/unload-graph.sh`.
+- Java-compatible platform APIs can be called by adapting `${platform-name}Loader` directly. Furthermore, `platform.properties` can be omitted by removing the related properties in `XGraphJob.java`, `XGraphConfiguration.java` and by omitting the checks in `bin/sh/prepare-benchmark.sh`.   
+- Command-line platform APIs can be called by adapting `bin/sh/load-graph.sh` and `bin/sh/unload-graph.sh`.
 
 If the platform does not support pre-processing the graph data, just use the provided data format during the job execution operations.
 
 ### Job Execution and Termination
-The `run` and `terminate` function `${platform-name}Platform` are responsible for job execution and termination. The operation is implemented in `${platform-name}Job`, which provides information regarding the benchmark, algorithm, dataset, and platform paramters. `${platform-name}Job` provides information regarding the job execution for the corresponding command-line scripts `bin/sh/execute-job.sh` and `bin/sh/terminate-job.sh`.
+The `run` and `terminate` function `${platform-name}Platform` are responsible for job execution and termination. The operation is implemented in `${platform-name}Job`, which provides information regarding the benchmark, algorithm, dataset, and platform parameters. `${platform-name}Job` provides information regarding the job execution for the corresponding command-line scripts `bin/sh/execute-job.sh` and `bin/sh/terminate-job.sh`.
 
-Java-compatible platform APIs can be called by adapting `${platform-name}Platform` and `${platform-name}Job` directly. Command-line platform APIs can be called by adapting `bin/sh/execute-job.sh` and `bin/sh/terminate-job.sh`.
+- Java-compatible platform APIs can be called by adapting `${platform-name}Platform` and `${platform-name}Job` directly. 
+- Command-line platform APIs can be called by adapting `bin/sh/execute-job.sh` and `bin/sh/terminate-job.sh`.
 
 Be aware that job termination is only necessary when the benchmark time-out is reached, and the termination operation is done by the benchmark suite, not the runner itself. Therefore `${platform-name}Job` does not have a terminate function.
 
 ### Logging and Metric Collection
 To trace performance information during the benchmark execution, the logs of the benchmark run need to be kept for further analysis. Before and after each benchmark run, the `startup` and the `finalize` functions of `${platform-name}Platform` redirect the platform log to the directory containing the benchmark report. The implementation is provided in `${platform-name}Collector`.
 
-Each benchmark run must provide key performance metrics, loading-time, makespan, and processing-time. While the loading-time and makespan are measured directly by the benchmark suite, the processing-time is measured by the platform itself. The processing-time needs to be extracted from the benchmark run log, or via other platform API.
+Each benchmark run must provide key performance metrics, *loading-time*, *makespan*, and *processing-time*. While the loading-time and makespan are measured directly by the benchmark suite, the processing-time is measured by the platform driver itself. The processing-time needs to be extracted from the benchmark run log, or via other platform API. The processing-time can be obtained by calling `ProcTimeLog.start()` and `ProcTimeLog.end()` respectively before and after each algorithm execution.
 
 ### Software version control
 The benchmark suite aims to provide traceable benchmark result. For each benchmark execution, the versioning information of the benchmark tools must be reported, for both `graphalytics-core` and the platform driver. This requires the code base to be under software version control. 

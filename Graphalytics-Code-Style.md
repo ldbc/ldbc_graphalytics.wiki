@@ -1,5 +1,3 @@
-# Graphalytics Code Style
-
 Unless stated otherwise in the README of a project, all Graphalytics projects hosted by <https://github.com/tudelft-atlarge> use the code style described in this document.
 
 The following guidelines should be followed when contributing to Graphalytics projects:
