@@ -70,7 +70,8 @@ As a result, a directory named `graphalytics-platforms-xgraph` will be generated
     │   │                   ├── XgraphConfiguration.java
     │   │                   ├── XgraphJob.java
     │   │                   ├── XgraphLoader.java
-    │   │                   └── XgraphPlatform.java
+    │   │                   ├── XgraphPlatform.java
+    |   |                   └── ProcTimeLog.java
     │   └── resources
     │       └── project
     │           └── build
