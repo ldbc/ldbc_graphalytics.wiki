@@ -2,7 +2,7 @@ The Graphalytics benchmark suite can be extended by developing a platform driver
 
 ## Prototyping the platform driver
 
-Download `ldbc_graphalytics` from our core [github repository](https://github.com/ldbc/ldbc_graphalytics) and install it into your local environment with Maven command `mvn clean install`. After this action, `graphalytics-platforms-default-archetype` becomes available for use.
+Download `ldbc_graphalytics` from our core [GitHub repository](https://github.com/ldbc/ldbc_graphalytics) and install it into your local environment with Maven command `mvn clean install`. After this action, `graphalytics-platforms-default-archetype` becomes available for use.
 
 Imagine a new graph processing platform becomes available: a platform named "XGraph 1.0" developed by "John Smith". The following key variables can be defined for our template: 
 ```
